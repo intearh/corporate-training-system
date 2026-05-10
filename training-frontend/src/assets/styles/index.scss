@@ -1,0 +1,368 @@
+@import './variables.module.scss';
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './sidebar.scss';
+@import './btn.scss';
+@import './training.scss';
+
+body {
+  height: 100%;
+  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--app-bg, #eef4fb);
+  color: var(--app-text-primary, #15233c);
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.block {
+  display: block;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+aside {
+  background: #eef1f6;
+  padding: 8px 24px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  display: block;
+  line-height: 32px;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  color: #2c3e50;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  a {
+    color: #337ab7;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(32, 160, 255);
+    }
+  }
+}
+
+//main-container全局样式
+.app-container {
+  padding: 24px;
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+}
+
+.text-center {
+  text-align: center
+}
+
+.sub-navbar {
+  height: 50px;
+  line-height: 50px;
+  position: relative;
+  width: 100%;
+  text-align: right;
+  padding-right: 20px;
+  transition: 600ms ease position;
+  background: linear-gradient(90deg, rgba(32, 182, 249, 1) 0%, rgba(32, 182, 249, 1) 0%, rgba(33, 120, 241, 1) 100%, rgba(33, 120, 241, 1) 100%);
+
+  .subtitle {
+    font-size: 20px;
+    color: #fff;
+  }
+
+  &.draft {
+    background: #d0d0d0;
+  }
+
+  &.deleted {
+    background: #d0d0d0;
+  }
+}
+
+.link-type,
+.link-type:focus {
+  color: #337ab7;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(32, 160, 255);
+  }
+}
+
+.filter-container {
+  padding-bottom: 10px;
+
+  .filter-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 10px;
+  }
+}
+
+.app-container,
+.components-container {
+  position: relative;
+  z-index: 1;
+}
+
+.el-button {
+  border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.16) inset !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  min-height: 44px;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px rgba(15, 98, 254, 0.36) inset, 0 12px 24px rgba(15, 98, 254, 0.08) !important;
+}
+
+.el-card,
+.el-dialog {
+  border-radius: 24px !important;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.2)) !important;
+  box-shadow: var(--app-shadow, 0 24px 60px rgba(15, 23, 42, 0.08)) !important;
+}
+
+.el-dialog {
+  overflow: hidden;
+
+  .el-dialog__header,
+  .el-dialog__body,
+  .el-dialog__footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.el-table {
+  border-radius: 20px;
+  overflow: hidden;
+  --el-table-header-bg-color: var(--table-header-bg, #f4f7fb);
+  --el-table-row-hover-bg-color: var(--table-row-hover, #f7faff);
+  --el-table-border-color: rgba(226, 232, 240, 0.8);
+}
+
+.el-table th.el-table__cell {
+  color: #475569;
+  font-weight: 700;
+}
+
+.el-table td.el-table__cell,
+.el-table th.el-table__cell {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.pagination-container {
+  padding: 20px 0 0 !important;
+  background: transparent !important;
+}
+
+// 通用模块骨架升级：大多数业务模块都复用 app-container + 查询 + 工具栏 + 表格结构，
+// 在公共层统一卡片化后，可以一次性带动多个模块的视觉升级。
+.app-container:not(.home) {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-container:not(.home) > .el-form:first-child {
+  padding: 22px 24px;
+  border-radius: 26px;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.2));
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--app-shadow, 0 24px 60px rgba(15, 23, 42, 0.08));
+  backdrop-filter: blur(12px);
+}
+
+.app-container:not(.home) > .el-form:first-child .el-form-item {
+  margin-bottom: 14px;
+}
+
+.app-container:not(.home) > .mb8,
+.app-container:not(.home) > .el-row.mb8 {
+  margin: 0 !important;
+  padding: 18px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.2));
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--app-shadow, 0 24px 60px rgba(15, 23, 42, 0.08));
+  backdrop-filter: blur(12px);
+}
+
+.app-container:not(.home) > .el-table,
+.app-container:not(.home) > .el-table + .pagination-container,
+.app-container:not(.home) > .table-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app-container:not(.home) > .el-table {
+  padding: 10px 0 0;
+  border-radius: 28px;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.2));
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--app-shadow, 0 24px 60px rgba(15, 23, 42, 0.08));
+  backdrop-filter: blur(12px);
+}
+
+.app-container:not(.home) > .pagination-container {
+  margin-top: -18px;
+  padding: 0 24px 20px !important;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.2));
+  border-top: none;
+  border-radius: 0 0 28px 28px;
+  background: rgba(255, 255, 255, 0.84) !important;
+  box-shadow: var(--app-shadow, 0 24px 60px rgba(15, 23, 42, 0.08));
+}
+
+.app-container:not(.home) > .el-form:first-child + .mb8,
+.app-container:not(.home) > .el-form:first-child + .el-row.mb8 {
+  margin-top: -4px !important;
+}
+
+/* ================================================== */
+/* 🌙 彻底修复暗色模式：抛弃毁容纯黑，使用高级 Elevation */
+/* ================================================== */
+html.dark {
+  /* 页面底层：使用浅一号的黑 */
+  --app-bg: #141414;
+  --app-text-primary: #E5EAF3;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  
+  /* 表格相关色彩重构 */
+  --table-header-bg: #1D1E1F;
+  --table-row-hover: #262727;
+}
+
+html.dark body {
+  background: var(--app-bg) !important;
+}
+
+/* 复写原先强制白底的高级感容器 */
+html.dark .app-container:not(.home) > .el-form:first-child,
+html.dark .app-container:not(.home) > .mb8,
+html.dark .app-container:not(.home) > .el-row.mb8,
+html.dark .app-container:not(.home) > .el-table,
+html.dark .app-container:not(.home) > .pagination-container {
+  /* Карта背景，抛弃纯黑，使用深灰质感 */
+  background: #1D1E1F !important;
+  border-color: var(--app-border) !important;
+  box-shadow: var(--app-shadow) !important;
+}
+
+html.dark .el-table {
+  --el-table-bg-color: #1D1E1F;
+  --el-table-tr-bg-color: #1D1E1F;
+  --el-table-header-bg-color: #1D1E1F;
+  --el-table-header-text-color: #E2E8F0;
+  --el-table-border-color: var(--app-border);
+  --el-table-row-hover-bg-color: var(--table-row-hover);
+  background: #1D1E1F !important;
+}
+
+html.dark .el-table th.el-table__cell {
+  background-color: var(--table-header-bg) !important;
+  border-bottom: 1px solid var(--app-border) !important;
+  color: #E2E8F0;
+}
+
+html.dark .el-table td.el-table__cell {
+  border-bottom: 1px solid var(--app-border) !important;
+}

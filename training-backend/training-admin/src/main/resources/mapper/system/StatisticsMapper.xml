@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.corporate.training.system.mapper.StatisticsMapper">
+
+    <select id="selectDashboardCardStatistics" resultType="java.util.HashMap">
+        select
+            (select count(1) from bus_training_record) as totalParticipants,
+            (select count(1) from bus_course) as totalCourses,
+            (select count(1) from bus_training_record where pass_status = '1') as passedCount,
+            (select count(1) from bus_training_record where pass_status is not null and pass_status != '0') as scoredCount
+    </select>
+
+    <select id="selectDeptTrainingData" resultType="java.util.HashMap">
+        select
+            ifnull(d.dept_name, 'UNASSIGNED') as name,
+            count(1) as value
+        from bus_training_record r
+        left join sys_user u on r.user_id = u.user_id and u.del_flag = '0'
+        left join sys_dept d on u.dept_id = d.dept_id and d.del_flag = '0'
+        group by ifnull(d.dept_name, 'UNASSIGNED')
+        order by value desc, name asc
+    </select>
+
+    <select id="selectScoreDistributionData" resultType="java.util.HashMap">
+        select c.name, ifnull(t.value, 0) as value
+        from
+        (
+            select 'excellent' as name, 1 as sort_order
+            union all select 'good', 2
+            union all select 'pass', 3
+            union all select 'fail', 4
+        ) c
+        left join
+        (
+            select
+                case
+                    when score &gt;= 90 then 'excellent'
+                    when score &gt;= 80 and score &lt; 90 then 'good'
+                    when score &gt;= 60 and score &lt; 80 then 'pass'
+                    else 'fail'
+                end as name,
+                count(1) as value
+            from bus_training_record
+            where score is not null
+            group by
+                case
+                    when score &gt;= 90 then 'excellent'
+                    when score &gt;= 80 and score &lt; 90 then 'good'
+                    when score &gt;= 60 and score &lt; 80 then 'pass'
+                    else 'fail'
+                end
+        ) t on c.name = t.name
+        order by c.sort_order
+    </select>
+
+    <select id="selectYearlyTrendData" resultType="java.util.HashMap">
+        select
+            m.month as month,
+            ifnull(t.value, 0) as value
+        from
+        (
+            select 1 as month
+            union all select 2
+            union all select 3
+            union all select 4
+            union all select 5
+            union all select 6
+            union all select 7
+            union all select 8
+            union all select 9
+            union all select 10
+            union all select 11
+            union all select 12
+        ) m
+        left join
+        (
+            select month(create_time) as month, count(1) as value
+            from bus_training_record
+            where create_time is not null
+              and year(create_time) = year(curdate())
+            group by month(create_time)
+        ) t on m.month = t.month
+        order by m.month
+    </select>
+
+</mapper>

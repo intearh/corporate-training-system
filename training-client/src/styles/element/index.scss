@@ -1,0 +1,15 @@
+﻿@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': #409eff,
+    ),
+  ),
+);
+
+@use 'element-plus/theme-chalk/src/index.scss' as *;
+
+a {
+  color: rgba(42, 50, 60, 0.81);
+  text-decoration: none;
+  transition: color 0.4s ease;
+}

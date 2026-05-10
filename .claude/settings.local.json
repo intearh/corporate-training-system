@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(clean ruoyi traces)",
+      "Bash(find training-backend:*)",
+      "Bash(mvn clean:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(find:*)",
+      "Bash(xargs grep:*)",
+      "Bash(xargs -I {} mkdir -p {})",
+      "Bash(powershell:*)",
+      "Bash(xargs -I {} rmdir {})",
+      "Bash(xargs basename:*)",
+      "Bash(du -sh /d/corporate-training-system/training-backend/*/target)",
+      "Bash(rm:*)",
+      "Bash(mvn help:effective-pom)",
+      "Bash(ls -la vite.config.js*)"
+    ]
+  }
+}

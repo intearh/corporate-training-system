@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.corporate.training.system.mapper.BusTrainingRecordMapper">
+    
+    <resultMap type="BusTrainingRecord" id="BusTrainingRecordResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="taskId"    column="task_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="signStatus"    column="sign_status"    />
+        <result property="score"    column="score"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="nickName"    column="nick_name"    />
+        <result property="courseName"    column="course_name"    />
+        <result property="status"    column="status"    />
+        <result property="trainTime"    column="train_time"    />
+        <result property="trainLocation"    column="train_location"    />
+    </resultMap>
+
+    <sql id="selectBusTrainingRecordVo">
+        select record_id, task_id, user_id, sign_status, score, status, create_time from bus_training_record
+    </sql>
+
+    <select id="selectBusTrainingRecordList" parameterType="BusTrainingRecord" resultMap="BusTrainingRecordResult">
+        select r.record_id, r.task_id, r.user_id, r.sign_status, r.score, r.status, r.create_time,
+               u.nick_name as nick_name, c.course_name,
+               t.start_time as train_time, t.location as train_location
+        from bus_training_record r
+        left join sys_user u on r.user_id = u.user_id
+        left join bus_training_task t on r.task_id = t.task_id
+        left join bus_course c on t.course_id = c.course_id
+        <where>  
+            <if test="taskId != null "> and r.task_id = #{taskId}</if>
+            <if test="userId != null "> and r.user_id = #{userId}</if>
+            <if test="signStatus != null  and signStatus != ''"> and r.sign_status = #{signStatus}</if>
+            <if test="score != null "> and r.score = #{score}</if>
+            <if test="status != null  and status != ''"> and r.status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusTrainingRecordByRecordId" parameterType="Long" resultMap="BusTrainingRecordResult">
+        <include refid="selectBusTrainingRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+
+    <insert id="insertBusTrainingRecord" parameterType="BusTrainingRecord" useGeneratedKeys="true" keyProperty="recordId">
+        insert into bus_training_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="signStatus != null">sign_status,</if>
+            <if test="score != null">score,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="signStatus != null">#{signStatus},</if>
+            <if test="score != null">#{score},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusTrainingRecord" parameterType="BusTrainingRecord">
+        update bus_training_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="signStatus != null">sign_status = #{signStatus},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteBusTrainingRecordByRecordId" parameterType="Long">
+        delete from bus_training_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteBusTrainingRecordByRecordIds" parameterType="String">
+        delete from bus_training_record where record_id in 
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+</mapper>
